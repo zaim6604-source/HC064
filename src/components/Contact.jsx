@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { Send, Phone, MapPin, Facebook, CheckCircle } from 'lucide-react'
+import { Send, Phone, MapPin, CheckCircle } from 'lucide-react'
+
+function FacebookIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  )
+}
 
 const COUNTRIES = [
   'Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Bahrain', 'Oman',
@@ -98,7 +106,7 @@ export default function Contact() {
 
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Facebook size={18} className="text-green-400" />
+                    <FacebookIcon size={18} />
                   </div>
                   <div>
                     <div className="text-white font-medium text-sm mb-0.5">Facebook</div>

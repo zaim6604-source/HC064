@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white px-4"
+      className="relative pt-24 min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white px-4"
     >
       {/* Background decorative circles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
