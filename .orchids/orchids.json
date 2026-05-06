@@ -1,0 +1,7 @@
+{
+  "startupCommands": [
+    "npm install; npm run dev -- --port 3000"
+  ],
+  "projectId": "52dbd60d-77c3-455c-878f-51e112172136",
+  "templateId": "any"
+}
