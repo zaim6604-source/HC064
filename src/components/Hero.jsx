@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-24 min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white px-4"
+      className="relative pt-24 pb-16 min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 text-white px-4"
     >
       {/* Background decorative circles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -80,15 +80,6 @@ export default function Hero() {
           ))}
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <a
-        href="#journey"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-blue-300 hover:text-white transition-colors"
-      >
-        <span className="text-xs font-medium tracking-widest uppercase">Scroll</span>
-        <ArrowDown size={18} className="animate-bounce" />
-      </a>
     </section>
   )
 }
