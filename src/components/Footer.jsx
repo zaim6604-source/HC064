@@ -1,4 +1,4 @@
-import { Briefcase, MapPin, Phone, ArrowUp } from 'lucide-react'
+import { Briefcase, MapPin, Phone, ArrowUp, Building2 } from 'lucide-react'
 
 function FacebookIcon({ size = 18 }) {
   return (
@@ -12,46 +12,65 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
-    <footer className="bg-blue-950 text-white px-4 pt-16 pb-8">
-      <div className="max-w-5xl mx-auto">
+    <footer className="bg-blue-950 text-white px-4 pt-16 pb-8 relative overflow-hidden">
+      {/* Decorative Background */}
+      <div className="absolute top-0 right-0 w-80 h-80 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Main footer content */}
-        <div className="grid sm:grid-cols-3 gap-10 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center shadow">
-                <Briefcase size={18} className="text-white" />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center shadow-lg">
+                <Briefcase size={20} className="text-white" />
               </div>
+
               <div>
-                <div className="font-poppins font-bold text-sm text-white leading-tight">
-                  Best HR Consultancy
+                <div className="font-poppins font-bold text-base text-white leading-tight">
+                  Hussain & Co.
                 </div>
-                <div className="text-[10px] text-blue-400 leading-tight">Pakistan</div>
+                <div className="text-[11px] text-blue-300 tracking-wider uppercase">
+                  Overseas Employment Promoters
+                </div>
               </div>
             </div>
-            <p className="text-blue-300 text-sm leading-relaxed mb-4">
-              Your trusted partner for overseas career placement. Based in Rawalpindi, connecting Pakistani talent with global opportunities.
+
+            <p className="text-blue-200 text-sm leading-relaxed mb-5">
+              Trusted overseas employment consultants in Rawalpindi helping skilled Pakistani
+              professionals connect with verified Gulf employers and international career opportunities.
             </p>
+
+            {/* License Badge */}
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-xl px-4 py-2">
+              <Building2 size={15} className="text-green-400" />
+              <span className="text-xs text-blue-100 tracking-wide">
+                License No. 0947 / RWP
+              </span>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-poppins font-semibold text-white mb-4 text-sm uppercase tracking-wider">
+            <h4 className="font-poppins font-semibold text-white mb-5 text-sm uppercase tracking-[0.2em]">
               Quick Links
             </h4>
-            <ul className="flex flex-col gap-2.5">
+
+            <ul className="flex flex-col gap-3">
               {[
-                { label: 'Our Journey Process', href: '#journey' },
+                { label: 'Home', href: '#home' },
                 { label: 'About Us', href: '#about' },
                 { label: 'Services', href: '#services' },
-                { label: 'Contact', href: '#contact' },
+                { label: 'Opportunities', href: '#opportunities' },
+                { label: 'Contact Us', href: '#contact' },
               ].map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="text-blue-300 hover:text-white text-sm transition-colors flex items-center gap-1.5 group"
+                    className="text-blue-300 hover:text-white text-sm transition-all duration-300 flex items-center gap-2 group"
                   >
-                    <span className="w-1 h-1 rounded-full bg-blue-500 group-hover:bg-green-400 transition-colors" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 group-hover:w-3 transition-all duration-300" />
                     {l.label}
                   </a>
                 </li>
@@ -61,63 +80,94 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-poppins font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Contact Us
+            <h4 className="font-poppins font-semibold text-white mb-5 text-sm uppercase tracking-[0.2em]">
+              Contact Information
             </h4>
-            <ul className="flex flex-col gap-3.5">
-              <li className="flex items-start gap-3 text-blue-300 text-sm">
-                <MapPin size={15} className="flex-shrink-0 text-green-400 mt-0.5" />
-                <span>Near Arshi Masjid, Rawalpindi, Pakistan</span>
+
+            <ul className="flex flex-col gap-5">
+              <li className="flex items-start gap-3 text-blue-200 text-sm leading-relaxed">
+                <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                  <MapPin size={16} className="text-green-400" />
+                </div>
+
+                <span>
+                  343/B-1, Flat No. 02, 1st Floor,
+                  <br />
+                  United Plaza, Satellite Town,
+                  <br />
+                  Rawalpindi, Pakistan
+                </span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone size={15} className="flex-shrink-0 text-green-400" />
-                <a href="tel:+923215570345" className="text-blue-300 hover:text-white text-sm transition-colors">
-                  +92 321 5570345
-                </a>
+
+              <li className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                  <Phone size={16} className="text-green-400" />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="tel:+92514413854"
+                    className="text-blue-200 hover:text-white text-sm transition-colors"
+                  >
+                    051-4413854
+                  </a>
+
+                  <a
+                    href="tel:+923335213902"
+                    className="text-blue-200 hover:text-white text-sm transition-colors"
+                  >
+                    0333-5213902
+                  </a>
+                </div>
               </li>
-              <li className="flex items-center gap-3">
-                <FacebookIcon size={15} />
+
+              <li className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                  <FacebookIcon size={16} />
+                </div>
+
                 <a
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-300 hover:text-white text-sm transition-colors"
+                  className="text-blue-200 hover:text-white text-sm transition-colors leading-relaxed"
                 >
-                  Best HR Consultancy Pakistan
+                  Hussain & Co. Overseas Employment
                 </a>
               </li>
             </ul>
 
-            {/* WhatsApp quick contact */}
+            {/* WhatsApp Button */}
             <a
-              href="https://wa.me/923215570345"
+              href="https://wa.me/923335213902"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
+              className="mt-6 inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-green-500/30"
             >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
               </svg>
-              WhatsApp Us
+              Chat on WhatsApp
             </a>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="text-center sm:text-left">
             <p className="font-poppins text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-green-400 mb-1">
-              "Your Journey Starts Here"
+              "Connecting Talent With Global Opportunities"
             </p>
+
             <p className="text-blue-400 text-xs">
-              © {new Date().getFullYear()} Best HR Consultancy Pakistan. All rights reserved.
+              © {new Date().getFullYear()} Hussain & Co. All rights reserved.
             </p>
           </div>
 
           {/* Back to top */}
           <button
             onClick={scrollTop}
-            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-blue-300 hover:text-white transition-colors"
+            className="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-blue-300 hover:text-white transition-all duration-300 hover:-translate-y-1"
             aria-label="Back to top"
           >
             <ArrowUp size={18} />

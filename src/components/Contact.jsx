@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Send, Phone, MapPin, CheckCircle } from 'lucide-react'
+import { Send, Phone, MapPin, CheckCircle, Building2 } from 'lucide-react'
 
 function FacebookIcon({ size = 18 }) {
   return (
@@ -10,232 +10,485 @@ function FacebookIcon({ size = 18 }) {
 }
 
 const COUNTRIES = [
-  'Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Bahrain', 'Oman',
-  'Malaysia', 'China', 'South Korea', 'Japan', 'Turkey',
-  'UK', 'Germany', 'Canada', 'Australia', 'Other',
+  'Saudi Arabia',
+  'UAE',
+  'Qatar',
+  'Kuwait',
+  'Bahrain',
+  'Oman',
+  'Malaysia',
+  'South Korea',
+  'Japan',
+  'Germany',
+  'Canada',
+  'Other',
 ]
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', phone: '', country: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    country: '',
+    message: '',
+  })
+
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
 
   const validate = () => {
     const errs = {}
+
     if (!form.name.trim()) errs.name = 'Name is required'
-    if (!form.phone.trim()) errs.phone = 'Phone is required'
-    else if (!/^[\d\s+\-()]{7,15}$/.test(form.phone.trim())) errs.phone = 'Enter a valid phone number'
+
+    if (!form.phone.trim()) errs.phone = 'Phone number is required'
+    else if (!/^[\d\s+\-()]{7,15}$/.test(form.phone.trim())) {
+      errs.phone = 'Please enter a valid phone number'
+    }
+
     if (!form.country) errs.country = 'Please select a country'
+
     if (!form.message.trim()) errs.message = 'Message is required'
+
     return errs
   }
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
-    if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' })
+
+    if (errors[e.target.name]) {
+      setErrors({ ...errors, [e.target.name]: '' })
+    }
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
     const errs = validate()
+
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
       return
     }
+
     setSubmitted(true)
+
     const text = encodeURIComponent(
-      `Hello Best HR Consultancy Pakistan,\nName: ${form.name}\nPhone: ${form.phone}\nInterested In: ${form.country}\nMessage: ${form.message}`
+      `Hello Hussain & Co.\n\nName: ${form.name}\nPhone: ${form.phone}\nInterested Country: ${form.country}\nMessage: ${form.message}`
     )
+
     setTimeout(() => {
-      window.open(`https://wa.me/923215570345?text=${text}`, '_blank')
+      window.open(`https://wa.me/923335213902?text=${text}`, '_blank')
     }, 800)
   }
 
   return (
-    <section id="contact" className="py-20 bg-white px-4">
-      <div className="max-w-5xl mx-auto">
+    <section
+      id="contact"
+      className="relative py-28 overflow-hidden bg-[#080C10]"
+    >
+      {/* Background Glow */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-10 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(201,168,76,0.35) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-14">
-          <span className="inline-block bg-green-50 text-green-600 font-semibold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            Final Step
-          </span>
-          <h2 className="font-poppins text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            Complete Your Journey —{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-green-500">
-              Get in Touch
-            </span>
+        <div className="text-center mb-16">
+          <p
+            className="text-[#C9A84C] text-xs tracking-[0.3em] mb-4"
+            style={{ fontFamily: 'Cinzel, serif' }}
+          >
+            CONTACT OUR TEAM
+          </p>
+
+          <h2
+            className="text-white text-3xl md:text-5xl font-semibold mb-5"
+            style={{ fontFamily: 'Cinzel, serif' }}
+          >
+            Begin Your <span className="gold-text">Global Career</span>
           </h2>
-          <p className="text-gray-500 text-base max-w-xl mx-auto">
-            Ready to take the leap? Reach out now and let us guide you to your overseas career.
+
+          <div className="section-divider mb-6" />
+
+          <p
+            className="text-[rgba(248,244,238,0.6)] max-w-2xl mx-auto leading-relaxed"
+            style={{
+              fontFamily: 'Cormorant Garamond, serif',
+              fontSize: '1.2rem',
+            }}
+          >
+            Connect with Hussain & Co. and take the next step toward
+            international employment opportunities with trusted guidance and
+            professional support.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-10">
-          {/* Left: Contact Info */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
-            <div className="bg-gradient-to-br from-blue-950 to-blue-900 rounded-3xl p-8 text-white flex flex-col gap-6 h-full">
-              <div>
-                <h3 className="font-poppins font-semibold text-xl mb-2">Contact Details</h3>
-                <p className="text-blue-200 text-sm leading-relaxed">
-                  We're here to answer your questions and help you begin your overseas journey.
+        <div className="grid lg:grid-cols-5 gap-8">
+          {/* Left Side */}
+          <div className="lg:col-span-2">
+            <div
+              className="h-full rounded-3xl p-8 flex flex-col"
+              style={{
+                background: 'rgba(255,255,255,0.03)',
+                backdropFilter: 'blur(18px)',
+                border: '1px solid rgba(201,168,76,0.15)',
+                boxShadow: '0 10px 40px rgba(0,0,0,0.4)',
+              }}
+            >
+              {/* Company */}
+              <div className="mb-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center"
+                    style={{
+                      background:
+                        'linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05))',
+                      border: '1px solid rgba(201,168,76,0.25)',
+                    }}
+                  >
+                    <Building2 size={24} className="text-[#C9A84C]" />
+                  </div>
+
+                  <div>
+                    <h3
+                      className="text-white text-xl"
+                      style={{ fontFamily: 'Cinzel, serif' }}
+                    >
+                      Hussain & Co.
+                    </h3>
+
+                    <p className="text-[#C9A84C] text-xs tracking-[0.2em]">
+                      LICENSE NO. 0947 / RWP
+                    </p>
+                  </div>
+                </div>
+
+                <p
+                  className="text-[rgba(248,244,238,0.55)] leading-relaxed"
+                  style={{
+                    fontFamily: 'Cormorant Garamond, serif',
+                    fontSize: '1.05rem',
+                  }}
+                >
+                  Trusted overseas employment consultants helping Pakistani
+                  professionals secure rewarding Gulf career opportunities with
+                  verified employers.
                 </p>
               </div>
 
+              {/* Contact Cards */}
               <div className="flex flex-col gap-5">
+                {/* Address */}
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <MapPin size={18} className="text-green-400" />
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{
+                      background: 'rgba(201,168,76,0.08)',
+                      border: '1px solid rgba(201,168,76,0.18)',
+                    }}
+                  >
+                    <MapPin size={18} className="text-[#C9A84C]" />
                   </div>
+
                   <div>
-                    <div className="text-white font-medium text-sm mb-0.5">Address</div>
-                    <div className="text-blue-200 text-sm">Near Arshi Masjid, Rawalpindi, Pakistan</div>
+                    <div
+                      className="text-white text-sm mb-1"
+                      style={{ fontFamily: 'Cinzel, serif' }}
+                    >
+                      Office Address
+                    </div>
+
+                    <div className="text-[rgba(248,244,238,0.6)] text-sm leading-relaxed">
+                      343/B-1, Flat No. 02,
+                      <br />
+                      1st Floor, United Plaza,
+                      <br />
+                      Satellite Town, Rawalpindi
+                    </div>
                   </div>
                 </div>
 
+                {/* Phone */}
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Phone size={18} className="text-green-400" />
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{
+                      background: 'rgba(201,168,76,0.08)',
+                      border: '1px solid rgba(201,168,76,0.18)',
+                    }}
+                  >
+                    <Phone size={18} className="text-[#C9A84C]" />
                   </div>
+
                   <div>
-                    <div className="text-white font-medium text-sm mb-0.5">Phone / WhatsApp</div>
-                    <a href="tel:+923215570345" className="text-blue-200 text-sm hover:text-white transition-colors">
-                      +92 321 5570345
-                    </a>
+                    <div
+                      className="text-white text-sm mb-1"
+                      style={{ fontFamily: 'Cinzel, serif' }}
+                    >
+                      Contact Numbers
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <a
+                        href="tel:0514413854"
+                        className="text-[rgba(248,244,238,0.6)] text-sm hover:text-[#E8C96A] transition-colors"
+                      >
+                        051-4413854
+                      </a>
+
+                      <a
+                        href="tel:0514420425"
+                        className="text-[rgba(248,244,238,0.6)] text-sm hover:text-[#E8C96A] transition-colors"
+                      >
+                        051-4420425
+                      </a>
+
+                      <a
+                        href="tel:03335213902"
+                        className="text-[rgba(248,244,238,0.6)] text-sm hover:text-[#E8C96A] transition-colors"
+                      >
+                        0333-5213902
+                      </a>
+                    </div>
                   </div>
                 </div>
 
+                {/* Facebook */}
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{
+                      background: 'rgba(201,168,76,0.08)',
+                      border: '1px solid rgba(201,168,76,0.18)',
+                    }}
+                  >
                     <FacebookIcon size={18} />
                   </div>
+
                   <div>
-                    <div className="text-white font-medium text-sm mb-0.5">Facebook</div>
-                    <a
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-200 text-sm hover:text-white transition-colors"
+                    <div
+                      className="text-white text-sm mb-1"
+                      style={{ fontFamily: 'Cinzel, serif' }}
                     >
-                      Best HR Consultancy Pakistan
-                    </a>
+                      Agency Profile
+                    </div>
+
+                    <div className="text-[rgba(248,244,238,0.6)] text-sm">
+                      Overseas Employment Promoters
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* WhatsApp CTA */}
+              {/* WhatsApp Button */}
               <a
-                href="https://wa.me/923215570345"
+                href="https://wa.me/923335213902"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl py-3 transition-colors text-sm"
+                className="mt-8 flex items-center justify-center gap-2 rounded-xl py-4 text-sm text-white transition-all duration-300 hover:scale-[1.02]"
+                style={{
+                  background:
+                    'linear-gradient(135deg, #25D366, #128C7E)',
+                  boxShadow:
+                    '0 10px 30px rgba(37,211,102,0.25)',
+                  fontFamily: 'Cinzel, serif',
+                  letterSpacing: '0.08em',
+                }}
               >
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                >
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" />
                 </svg>
-                Chat on WhatsApp
+
+                CHAT ON WHATSAPP
               </a>
             </div>
           </div>
 
-          {/* Right: Form */}
+          {/* Form */}
           <div className="lg:col-span-3">
             {submitted ? (
-              <div className="flex flex-col items-center justify-center h-full min-h-[400px] gap-4 bg-green-50 rounded-3xl border border-green-200 p-10">
-                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-                  <CheckCircle size={36} className="text-green-500" />
+              <div
+                className="rounded-3xl p-10 min-h-[520px] flex flex-col items-center justify-center text-center"
+                style={{
+                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(201,168,76,0.15)',
+                  backdropFilter: 'blur(18px)',
+                }}
+              >
+                <div
+                  className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
+                  style={{
+                    background: 'rgba(37,211,102,0.15)',
+                    border: '1px solid rgba(37,211,102,0.3)',
+                  }}
+                >
+                  <CheckCircle size={40} className="text-green-400" />
                 </div>
-                <h3 className="font-poppins font-bold text-xl text-gray-900">Redirecting to WhatsApp!</h3>
-                <p className="text-gray-500 text-sm text-center max-w-xs">
-                  Your message is ready. You'll be connected with our team on WhatsApp shortly.
+
+                <h3
+                  className="text-white text-2xl mb-3"
+                  style={{ fontFamily: 'Cinzel, serif' }}
+                >
+                  Redirecting to WhatsApp
+                </h3>
+
+                <p className="text-[rgba(248,244,238,0.6)] max-w-sm leading-relaxed">
+                  Your inquiry has been prepared successfully. You’ll now be
+                  connected with Hussain & Co. on WhatsApp.
                 </p>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="bg-gray-50 rounded-3xl border border-gray-100 p-8 flex flex-col gap-5"
                 noValidate
+                className="rounded-3xl p-8 flex flex-col gap-5"
+                style={{
+                  background: 'rgba(255,255,255,0.03)',
+                  backdropFilter: 'blur(18px)',
+                  border: '1px solid rgba(201,168,76,0.15)',
+                  boxShadow: '0 10px 40px rgba(0,0,0,0.35)',
+                }}
               >
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Full Name <span className="text-red-500">*</span>
+                  <label className="block text-sm text-white mb-2">
+                    Full Name
                   </label>
+
                   <input
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="e.g. Muhammad Ali"
-                    className={`w-full px-4 py-3 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition ${
-                      errors.name ? 'border-red-400' : 'border-gray-200'
+                    placeholder="Your full name"
+                    className={`w-full px-5 py-4 rounded-xl bg-[rgba(255,255,255,0.03)] border text-white placeholder:text-[rgba(248,244,238,0.35)] focus:outline-none transition-all ${
+                      errors.name
+                        ? 'border-red-400'
+                        : 'border-[rgba(201,168,76,0.15)] focus:border-[rgba(201,168,76,0.45)]'
                     }`}
                   />
-                  {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 {/* Phone */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Phone Number <span className="text-red-500">*</span>
+                  <label className="block text-sm text-white mb-2">
+                    Phone Number
                   </label>
+
                   <input
                     type="tel"
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+92 3XX XXXXXXX"
-                    className={`w-full px-4 py-3 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition ${
-                      errors.phone ? 'border-red-400' : 'border-gray-200'
+                    className={`w-full px-5 py-4 rounded-xl bg-[rgba(255,255,255,0.03)] border text-white placeholder:text-[rgba(248,244,238,0.35)] focus:outline-none transition-all ${
+                      errors.phone
+                        ? 'border-red-400'
+                        : 'border-[rgba(201,168,76,0.15)] focus:border-[rgba(201,168,76,0.45)]'
                     }`}
                   />
-                  {errors.phone && <p className="mt-1 text-xs text-red-500">{errors.phone}</p>}
+
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
 
                 {/* Country */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Desired Country <span className="text-red-500">*</span>
+                  <label className="block text-sm text-white mb-2">
+                    Desired Country
                   </label>
+
                   <select
                     name="country"
                     value={form.country}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition appearance-none cursor-pointer ${
-                      errors.country ? 'border-red-400' : 'border-gray-200'
-                    } ${!form.country ? 'text-gray-400' : 'text-gray-800'}`}
+                    className={`w-full px-5 py-4 rounded-xl bg-[rgba(255,255,255,0.03)] border text-white focus:outline-none transition-all appearance-none ${
+                      errors.country
+                        ? 'border-red-400'
+                        : 'border-[rgba(201,168,76,0.15)] focus:border-[rgba(201,168,76,0.45)]'
+                    }`}
                   >
-                    <option value="">Select a country...</option>
-                    {COUNTRIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                    <option value="" className="bg-[#111]">
+                      Select country
+                    </option>
+
+                    {COUNTRIES.map((country) => (
+                      <option
+                        key={country}
+                        value={country}
+                        className="bg-[#111]"
+                      >
+                        {country}
+                      </option>
                     ))}
                   </select>
-                  {errors.country && <p className="mt-1 text-xs text-red-500">{errors.country}</p>}
+
+                  {errors.country && (
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.country}
+                    </p>
+                  )}
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Message <span className="text-red-500">*</span>
+                  <label className="block text-sm text-white mb-2">
+                    Your Message
                   </label>
+
                   <textarea
                     name="message"
+                    rows={5}
                     value={form.message}
                     onChange={handleChange}
-                    rows={4}
-                    placeholder="Tell us about your experience, skills, and what type of job you're looking for..."
-                    className={`w-full px-4 py-3 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition resize-none ${
-                      errors.message ? 'border-red-400' : 'border-gray-200'
+                    placeholder="Tell us about your experience and the type of overseas opportunity you are looking for..."
+                    className={`w-full px-5 py-4 rounded-xl bg-[rgba(255,255,255,0.03)] border text-white placeholder:text-[rgba(248,244,238,0.35)] focus:outline-none transition-all resize-none ${
+                      errors.message
+                        ? 'border-red-400'
+                        : 'border-[rgba(201,168,76,0.15)] focus:border-[rgba(201,168,76,0.45)]'
                     }`}
                   />
-                  {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
+
+                  {errors.message && (
+                    <p className="mt-1 text-xs text-red-400">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
+                {/* Submit */}
                 <button
                   type="submit"
-                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 hover:to-emerald-400 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-sm"
+                  className="mt-2 flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-sm text-black transition-all duration-300 hover:scale-[1.01]"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, #C9A84C, #E8C96A)',
+                    fontFamily: 'Cinzel, serif',
+                    letterSpacing: '0.08em',
+                    boxShadow:
+                      '0 10px 30px rgba(201,168,76,0.25)',
+                  }}
                 >
                   <Send size={16} />
-                  Send via WhatsApp
+                  SEND VIA WHATSAPP
                 </button>
               </form>
             )}
