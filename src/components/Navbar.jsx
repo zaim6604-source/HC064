@@ -32,9 +32,8 @@ export default function Navbar() {
           </div>
           <div>
             <div className="font-poppins font-700 text-sm leading-tight text-gray-900">
-              Best HR Consultancy
+              Hussain & Co.
             </div>
-            <div className="text-[10px] text-blue-600 font-medium leading-tight">Pakistan</div>
           </div>
         </a>
 
